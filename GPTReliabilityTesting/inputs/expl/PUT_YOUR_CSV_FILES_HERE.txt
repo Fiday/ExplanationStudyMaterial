@@ -1,0 +1,1 @@
+Copy your study CSV files (e.g. P_8_s2_explanations.csv) here. The folder is searched recursively for *explanations.csv. The CSV must contain userPrompt and incidentId; type is needed for original-decision agreement. The one supplied example is in ../../examples, not included in sampling by default.

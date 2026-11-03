@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="study-header">
+  <div>
+    <p class="eyebrow">Two-part evaluation</p>
+    <h1>{{ study_title }}</h1>
+  </div>
+  <div class="resume-chip">Resume code: <strong id="resume-code-display">{{ resume_code }}</strong></div>
+</header>
+
+<section class="progress-card" aria-label="Study progress">
+  <div class="progress-copy">
+    <strong id="progress-text">Loading comparison…</strong>
+    <span id="scenario-text"></span>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+</section>
+
+<section id="loading-card" class="card"><p>Loading the next task…</p></section>
+
+<section id="comparison-phase" class="hidden">
+  <p class="instruction-line">
+    Part 1: compare all assigned explanation pairs without seeing session identity, incident history, or model reasoning. The responses share the same scenario setting, but their incidents can differ.
+  </p>
+
+  <section id="attention-instruction-card" class="card attention-instruction-card hidden" aria-live="polite">
+    <p class="eyebrow">Instruction for this comparison</p>
+    <p id="attention-instruction-text"></p>
+  </section>
+
+  <div class="response-grid">
+    <article class="response-card">
+      <div class="response-label">Response A</div>
+      <h2>Incident description</h2>
+      <div id="incident-a" class="text-box incident-box"></div>
+      <h2>AI-generated explanation</h2>
+      <div id="explanation-a" class="text-box explanation-box"></div>
+    </article>
+
+    <article class="response-card">
+      <div class="response-label">Response B</div>
+      <h2>Incident description</h2>
+      <div id="incident-b" class="text-box incident-box"></div>
+      <h2>AI-generated explanation</h2>
+      <div id="explanation-b" class="text-box explanation-box"></div>
+    </article>
+  </div>
+
+  <section class="card ratings-card">
+    <h2>Your blinded comparison</h2>
+
+    <div class="rating-block" data-rating="detail">
+      <div class="rating-heading">
+        <h3>Which response has more relevant detail?</h3>
+        <output id="detail-output" class="rating-output">Not rated</output>
+      </div>
+      <div class="slider-layout">
+        <span>A much higher detail</span>
+        <input id="detail-slider" type="range" min="-3" max="3" step="1" value="0" aria-label="Detail comparison from Response A to Response B">
+        <span>B much higher detail</span>
+      </div>
+      <div class="scale-caption"><span>A</span><span>About equal</span><span>B</span></div>
+    </div>
+
+    <div class="rating-block" data-rating="empathy">
+      <div class="rating-heading">
+        <h3>Which response is more empathetic?</h3>
+        <output id="empathy-output" class="rating-output">Not rated</output>
+      </div>
+      <div class="slider-layout">
+        <span>A much higher empathy</span>
+        <input id="empathy-slider" type="range" min="-3" max="3" step="1" value="0" aria-label="Empathy comparison from Response A to Response B">
+        <span>B much higher empathy</span>
+      </div>
+      <div class="scale-caption"><span>A</span><span>About equal</span><span>B</span></div>
+    </div>
+
+    <div class="submit-row">
+      <p id="comparison-error" class="error-message" role="alert"></p>
+      <button id="comparison-submit" class="button primary" type="button" disabled>Save comparison and continue</button>
+    </div>
+  </section>
+</section>
+
+
+<section id="part-two-info-phase" class="hidden">
+  <section class="card part-two-info-card">
+    <p class="eyebrow">Part 1 complete</p>
+    <h2>Before you begin Part 2</h2>
+
+    <p>
+      You have completed all assigned detail and empathy comparisons.
+      In Part 2, you will review the generated outputs individually.
+    </p>
+
+    <div class="part-two-info-grid">
+      <article>
+        <h3>What you will see</h3>
+        <p>
+          The current incident and technical details, matching previous-session
+          ratings, the generated audio or transcript, and the LLM's stated
+          reasoning.
+        </p>
+      </article>
+
+      <article>
+        <h3>What you will rate</h3>
+        <p>
+          Judge how logical and plausible the generated output is when considered
+          together with the available context and the LLM's reasoning.
+        </p>
+      </article>
+    </div>
+
+    <div class="notice warning">
+      Please assess whether the output follows logically from the information
+      provided. Do not rate only how fluently or confidently the reasoning is written.
+      Your Part 1 ratings have already been saved and cannot be changed.
+    </div>
+
+    <div class="submit-row part-two-info-actions">
+      <span></span>
+      <button id="part-two-info-continue" class="button primary" type="button">
+        Continue to Part 2
+      </button>
+    </div>
+  </section>
+</section>
+
+<section id="reasoning-phase" class="hidden">
+  <div class="notice success">
+    Part 1 is complete. You are now reviewing the later-session outputs for logic and plausibility. For this item, the reviewed output appeared earlier as <strong id="reviewed-response-label">Response</strong>.
+  </div>
+
+  <section class="card reasoning-intro">
+    <p class="eyebrow">Context-aware plausibility review</p>
+    <h2>Is the generated output logical and plausible given the available context and the LLM's stated reasoning?</h2>
+    <p class="instruction-line">Consider the current incident, matching previous-session feedback, delivery decision, generated output, and LLM reasoning together.</p>
+  </section>
+
+  <div class="reasoning-layout">
+    <article class="card context-card">
+      <h2>Current incident and details</h2>
+      <dl class="context-list">
+        <div><dt>Incident type</dt><dd id="review-incident-type"></dd></div>
+        <div><dt>Description</dt><dd id="review-incident-description"></dd></div>
+        <div><dt>Technical details</dt><dd id="review-technical-details"></dd></div>
+      </dl>
+
+    </article>
+
+    <article class="card output-card">
+      <div class="output-heading">
+        <h2>Generated output</h2>
+        <span id="delivery-type" class="delivery-badge"></span>
+      </div>
+      <div id="audio-container" class="audio-container hidden">
+        <audio id="generated-audio" controls preload="metadata"></audio>
+      </div>
+      <p id="audio-unavailable" class="notice warning hidden"></p>
+      <h3>Output transcript</h3>
+      <div id="review-output-transcript" class="text-box explanation-box"></div>
+      <h3>Speaking/delivery instruction</h3>
+      <div id="review-speaking-instruction" class="text-box"></div>
+    </article>
+  </div>
+
+  <section class="card disclosure-card">
+    <p class="eyebrow">Matching prior experience</p>
+    <h2>Previous-session incident history and participant feedback</h2>
+    <p class="instruction-line">Only prior incidents with the same event criticality, traffic density, and road type as the current incident are shown.</p>
+    <div id="review-history-sessions" class="history-session-grid"></div>
+    <p id="review-history-empty" class="notice warning hidden">No matching rated incident was available from a previous session.</p>
+  </section>
+
+  <section class="card reasoning-card">
+    <h2>LLM reasoning</h2>
+    <div id="review-reasoning" class="text-box reasoning-box"></div>
+  </section>
+
+  <section class="card ratings-card">
+    <div class="rating-block plausibility-block">
+      <div class="rating-heading">
+        <h3>How logical and plausible is this output, considering the context and reasoning above?</h3>
+        <output id="plausibility-output" class="rating-output">Not rated</output>
+      </div>
+      <div class="slider-layout plausibility-slider-layout">
+        <span>1 — Completely illogical or implausible</span>
+        <input id="plausibility-slider" type="range" min="1" max="7" step="1" value="4" aria-label="Logical plausibility rating from 1 to 7">
+        <span>7 — Completely logical and plausible</span>
+      </div>
+      <div class="plausibility-ticks" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <p id="plausibility-error" class="error-message" role="alert"></p>
+      <button id="plausibility-submit" class="button primary" type="button" disabled>Save plausibility rating and continue</button>
+    </div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/study.js?v={{ asset_version }}" defer></script>{% endblock %}

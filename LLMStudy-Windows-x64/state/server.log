@@ -1,0 +1,6 @@
+2026-11-03 09:24:31,600 INFO root Starting the study on http://127.0.0.1:8001/  |  Admin credentials: C:\LLMStudy-Windows-x64\state\study.env
+2026-11-03 09:24:32,494 INFO uvicorn.error Started server process [27308]
+2026-11-03 09:24:32,494 INFO uvicorn.error Waiting for application startup.
+2026-11-03 09:24:32,787 INFO llm-study Initialized dataset d85cafca5b51 with 176 pairs
+2026-11-03 09:24:32,787 INFO uvicorn.error Application startup complete.
+2026-11-03 09:24:32,788 INFO uvicorn.error Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)

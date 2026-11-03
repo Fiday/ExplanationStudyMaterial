@@ -1,0 +1,2 @@
+# Only live API requests require this dependency. Offline tools use Python standard library.
+openai>=1.99.0,<4.0.0

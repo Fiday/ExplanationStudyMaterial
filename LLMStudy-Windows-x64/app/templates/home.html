@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card intro-card">
+  <p class="eyebrow">Research questionnaire</p>
+  <h1>{{ study_title }}</h1>
+
+  {% if participant and progress %}
+    <div class="notice success">
+      <strong>Study session found.</strong>
+      You have completed {{ progress.comparisons_completed }} of {{ progress.comparison_total }} Part-1 items and {{ progress.plausibility_completed }} of {{ progress.regular_total }} plausibility reviews.
+    </div>
+    <div class="button-row">
+      <a class="button primary" href="{% if progress.completed >= progress.total %}/complete{% else %}/study{% endif %}">
+        {% if progress.completed >= progress.total %}View completion page{% else %}Continue study{% endif %}
+      </a>
+      <button class="button secondary" id="forget-button" type="button">Start or resume a different participant</button>
+    </div>
+  {% else %}
+    <p class="lead">
+      You will compare pairs of AI-generated explanations for driving incidents.
+      The responses come from adjacent sessions under the same traffic density,
+      event criticality, and road type.
+    </p>
+
+    <div class="definition-grid">
+      <article>
+        <h2>Detail</h2>
+        <p>The amount of relevant explanatory information, relative to what the incident requires.</p>
+      </article>
+      <article>
+        <h2>Empathy</h2>
+        <p>How sensitively the explanation addresses the passenger's perspective or likely concern.</p>
+      </article>
+      <article>
+        <h2>Logic and plausibility</h2>
+        <p>After all blinded comparisons are complete, you will review the later outputs' context and LLM reasoning and judge whether each result is logical and plausible.</p>
+      </article>
+    </div>
+
+    <ul class="study-facts">
+      <li>You will receive <strong>{{ comparison_count }}</strong> substantive comparisons{% if attention_check_count %}, plus <strong>{{ attention_check_count }}</strong> instructed-response quality checks in random positions{% endif %}.</li>
+      <li>Response order, pair order, A/B placement, and any quality-check positions are randomized.</li>
+      <li>Session numbers and previous reviews are hidden during the initial detail/empathy comparison.</li>
+      <li>After all comparisons are locked, Part 2 shows each later output's matching incident history, generated output, and LLM reasoning.</li>
+      <li>Your progress is saved after every comparison and every plausibility review.</li>
+      <li>The questionnaire does not ask for your name, and the research database does not store IP addresses.</li>
+    </ul>
+
+    {% if study_open %}
+      <label class="consent-row">
+        <input id="consent" type="checkbox">
+        <span>I understand the task and consent to my anonymous ratings being stored for research analysis.</span>
+      </label>
+      <div class="button-row">
+        <button id="start-button" class="button primary" type="button" disabled>Start questionnaire</button>
+      </div>
+      <p id="start-error" class="error-message" role="alert"></p>
+    {% else %}
+      <div class="notice warning">
+        The questionnaire is currently closed to new participants.
+      </div>
+    {% endif %}
+  {% endif %}
+</section>
+
+{% if not participant %}
+<section class="card compact-card">
+  <h2>Resume on this or another device</h2>
+  <p>Enter the 12-character resume code shown during the questionnaire.</p>
+  <div class="resume-form">
+    <label for="resume-code">Resume code</label>
+    <input id="resume-code" type="text" maxlength="14" autocomplete="off" spellcheck="false">
+    <button id="resume-button" class="button secondary" type="button">Resume</button>
+  </div>
+  <p id="resume-error" class="error-message" role="alert"></p>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/home.js?v={{ asset_version }}" defer></script>{% endblock %}
