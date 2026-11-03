@@ -1,4 +1,6 @@
-# Delivery validation
+# Validation of the earlier standalone tool
+
+This page records checks of the original standalone distribution. The reviewer edition uses synthetic fixtures for the demo and excludes the historical raw CSVs.
 
 Validated with Python 3.13.5 on Linux. No paid API requests were made.
 

@@ -9,6 +9,7 @@ import sqlite3
 import sys
 import tempfile
 from contextlib import closing
+from demo_data import ensure_demo
 from datetime import datetime, timezone
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -31,6 +32,7 @@ def configure() -> None:
     STATE.mkdir(mode=0o700, exist_ok=True)
     if CONFIG.exists():
         return
+    ensure_demo(STATE / "synthetic-inputs")
     contents = (BASE / "settings.template").read_text(encoding="utf-8")
     contents = contents.replace("{SIGNING_KEY}", secrets.token_hex(32))
     contents = contents.replace("{ADMIN_PASSWORD}", secrets.token_urlsafe(24))

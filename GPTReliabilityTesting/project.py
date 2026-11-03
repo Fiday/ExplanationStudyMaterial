@@ -32,13 +32,13 @@ def doctor() -> int:
 def demo(argv: list[str]) -> int:
     from reliability.analysis import analyze_file
     from reliability.exporter import convert
-    parser = argparse.ArgumentParser(description="Offline demo using the raw results supplied with this project.")
+    parser = argparse.ArgumentParser(description="Offline demo using a synthetic fixture.")
     parser.add_argument("--output", type=Path, default=ROOT / "demo_output" / datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
     args = parser.parse_args(argv)
     if args.output.exists() and any(args.output.iterdir()):
         raise FileExistsError("Demo output directory must be empty.")
-    source = ROOT / "examples" / "raw_runs_uploaded.csv"
-    analyze_file(source, args.output / "analysis", planned_n=20)
+    source = ROOT / "examples" / "synthetic_runs.csv"
+    analyze_file(source, args.output / "analysis", planned_n=2)
     convert(source, args.output / "output", index_mode="sequential-within-folder", only_ok=True)
     print(f"Offline demo finished: {args.output}")
     return 0
@@ -47,7 +47,7 @@ def demo(argv: list[str]) -> int:
 def menu() -> int:
     os.chdir(ROOT)
     while True:
-        print("\nGPT Reliability Testing\n  1  Check installation (offline)\n  2  Offline demo: analyze + export supplied results\n  3  Preview configured prompt selection (no API calls)\n  4  Run configured experiment (paid API calls)\n  5  Open config.json\n  6  Run offline tests\n  7  Show command help\n  0  Exit")
+        print("\nGPT Reliability Testing\n  1  Check installation (offline)\n  2  Offline demo: analyze + export synthetic results\n  3  Preview configured prompt selection (no API calls)\n  4  Run configured experiment (paid API calls)\n  5  Open config.json\n  6  Run offline tests\n  7  Show command help\n  0  Exit")
         answer = input("Choose: ").strip()
         if answer == "0":
             return 0
@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     command = args.pop(0) if args else "help"
     if command in ("help", "--help", "-h"):
-        print("Usage: python project.py COMMAND [OPTIONS]\n\nCommands:\n  run      Sample CSV prompts and repeat API calls; use --dry-run first\n  analyze  Recalculate per-prompt and original-agreement results offline\n  export   Export text fields to incident_session folders offline\n  demo     Analyze and export the supplied raw results without API calls\n  doctor   Check local setup without contacting the API\n  test     Run offline unit tests\n  menu     Interactive launcher\n\nUse python project.py COMMAND --help for options.")
+        print("Usage: python project.py COMMAND [OPTIONS]\n\nCommands:\n  run      Sample CSV prompts and repeat API calls; use --dry-run first\n  analyze  Recalculate per-prompt and original-agreement results offline\n  export   Export text fields to incident_session folders offline\n  demo     Analyze and export the synthetic example without API calls\n  doctor   Check local setup without contacting the API\n  test     Run offline unit tests\n  menu     Interactive launcher\n\nUse python project.py COMMAND --help for options.")
         return 0
     if command == "doctor":
         return doctor()

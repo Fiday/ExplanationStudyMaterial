@@ -6,7 +6,7 @@ using System.Linq;
 using ContextStudy.Explanations.ScriptableObjects;
 using ContextStudy.RecordingSetup.Helpers;
 using DefaultNamespace;
-using Fidi_Scripts;
+using Speech;
 using NUnit.Framework;
 using UnityEngine;
 using Random = UnityEngine.Random;

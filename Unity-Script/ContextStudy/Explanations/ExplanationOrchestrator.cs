@@ -4,7 +4,7 @@ using System.IO;
 using ContextStudy.Explanations.ScriptableObjects;
 using ContextStudy.RecordingSetup.Helpers;
 using DefaultNamespace;
-using Fidi_Scripts;
+using Speech;
 using UnityEngine;
 
 namespace ContextStudy.Explanations

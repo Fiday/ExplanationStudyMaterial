@@ -1,0 +1,17 @@
+# Local study configuration, sessions, administrator credentials and exports
+LLMStudy-Windows-x64/state/
+*.sqlite3*
+*.db
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.py[co]
+.venv/
+analysis/output/
+analysis_results/
+# Empirical inputs stay outside the anonymous code snapshot.
+Unity-Script/*.csv
+LLMStudy-Windows-x64/data/*.csv

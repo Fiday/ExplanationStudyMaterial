@@ -62,3 +62,9 @@ Each check records the exact requested choices and whether each dimension was co
 - `participant_attention_pass_rate`
 
 Specify the exclusion or sensitivity-analysis rule before looking at substantive outcomes. A defensible example is to flag participants who pass fewer than 80% of at least two completed checks, while reporting results both with and without flagged participants. Avoid excluding a participant based on one accidental miss alone unless that rule was preregistered.
+
+## Reported validation cohort
+
+For a study export, run `python analyze_study_export.py PATH_TO_EXPORT --output-dir analysis_results` in this directory. The paper's primary output is `analysis_paper_primary/`. Inclusion requires at least two completed attention checks with at least 80% passed, plus completed detail/empathy comparisons and plausibility ratings reaching each rater's assigned comparison target. The target must be available and positive. The historical export yields 14 raters, 280 substantive ratings and 172 distinct pairs. The earlier-feedback analysis uses 252 exact matches. The all-raters and attention-only outputs are sensitivity analyses and may include partial completions.
+
+The review app starts with an empty local database. Its generated exports contain local session/resume identifiers and should be treated as private.

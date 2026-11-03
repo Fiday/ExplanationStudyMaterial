@@ -196,9 +196,9 @@ def participant_quality(df: pd.DataFrame, cfg: QCConfig) -> pd.DataFrame:
         pass_rate = n_passed / n_checks if n_checks else np.nan
 
         substantive = p[p["include_in_substantive_analysis"]].copy()
-        n_part1 = int(
-            substantive["detail_later_minus_earlier"].notna().sum()
-        )
+        n_part1 = int(substantive[
+            ["detail_later_minus_earlier", "empathy_later_minus_earlier"]
+        ].notna().all(axis=1).sum())
         n_plausibility = int(substantive["plausibility_later"].notna().sum())
 
         if n_checks < cfg.min_attention_checks:
@@ -246,6 +246,8 @@ def participant_quality(df: pd.DataFrame, cfg: QCConfig) -> pd.DataFrame:
                 "plausibility_reviews_completed": n_plausibility,
                 "comparisons_target": target,
                 "questionnaire_complete": int(questionnaire_complete),
+                "paper_primary": int(attention_qualified and pd.notna(target) and target > 0
+                                     and n_part1 >= target and n_plausibility >= target),
                 "median_comparison_seconds": (
                     round(
                         float(
@@ -1012,8 +1014,8 @@ def write_dataset_analysis(
 
     substantive = df[df["include_in_substantive_analysis"]].copy()
 
-    # Only clean exact previous-review matches support a direct causal-direction
-    # interpretation of "more / less / keep". Retain other rows separately.
+    # Directional agreement compares different incidents with the same profile.
+    # It describes perceived differences conditional on the earlier feedback.
     direct = substantive[
         substantive["original_review_match_status"].str.lower()
         == "clean_exact_match"
@@ -1391,6 +1393,7 @@ def main() -> int:
                 "attention_qc_status",
                 "attention_qualified",
                 "questionnaire_complete",
+                "paper_primary",
             ]
         ],
         on="participant_id",
@@ -1417,6 +1420,12 @@ def main() -> int:
     ].copy()
 
     summaries = []
+    primary = all_substantive[all_substantive["paper_primary"].eq(1)]
+    if not primary.empty:
+        summaries.append(write_dataset_analysis(
+            primary, args.output_dir / "analysis_paper_primary", label="paper_primary",
+            cfg=cfg, reps=args.bootstrap_reps, seed=args.seed,
+        ))
     summaries.append(
         write_dataset_analysis(
             all_substantive,
@@ -1486,16 +1495,17 @@ def main() -> int:
     print(f"Input:  {args.export_csv.resolve()}")
     print(f"Output: {args.output_dir.resolve()}")
     print("")
+    preferred = "analysis_paper_primary" if not primary.empty else "analysis_attention_qualified"
     print("Start with:")
     print(f"  {args.output_dir / 'ANALYSIS_REPORT.txt'}")
     print(
-        f"  {args.output_dir / 'analysis_attention_qualified' / 'detail_alignment.csv'}"
+        f"  {args.output_dir / preferred / 'detail_alignment.csv'}"
     )
     print(
-        f"  {args.output_dir / 'analysis_attention_qualified' / 'empathy_alignment.csv'}"
+        f"  {args.output_dir / preferred / 'empathy_alignment.csv'}"
     )
     print(
-        f"  {args.output_dir / 'analysis_attention_qualified' / 'plausibility_summary.csv'}"
+        f"  {args.output_dir / preferred / 'plausibility_summary.csv'}"
     )
     return 0
 

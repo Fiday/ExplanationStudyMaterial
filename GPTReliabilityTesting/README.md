@@ -1,6 +1,6 @@
 # GPT Reliability Testing
 
-A Windows-ready Python project for your Audio/Text decision consistency study. It combines the repeated-call tester, offline original-decision agreement analysis, and the incident/session text exporter.
+A Windows-ready Python project for the Audio/Text decision consistency study. It combines the repeated-call tester, offline original-decision agreement analysis, and the incident/session text exporter.
 
 **This archive contains no API key and makes no API calls during installation, tests, dry runs, analysis, export or the offline demo.** Only `run` without `--dry-run` contacts the API. It tests the Audio/Text decision and returned text fields; it does not synthesize audio files.
 
@@ -34,7 +34,7 @@ Now double-click **Start.cmd** for the menu. The menu provides installation chec
 
 ## 2. API-key configuration
 
-Offline tasks need no API key. For live tests, reuse a key configured locally or use the secure OpenAI API-key setup shown with this project delivery. Do not paste keys into chat or the Python source.
+Offline tasks need no API key. For live tests, use a locally configured key.
 
 The runner supports `OPENAI_API_KEY` in the process environment or in the project-local `.env` created from `.env.example`. It also supports `OPENAI_API_KEY_FILE`, pointing to a local file containing one raw key or a single `OPENAI_API_KEY=...` line. Environment variables take priority over `.env`. The application uses the official OpenAI API endpoint, not an implicit `OPENAI_BASE_URL` gateway.
 
@@ -214,29 +214,11 @@ The manifest contains one row per text file, with CSV record number, source file
 
 The exporter preflights path collisions and existing files before writing. It never lets two CSV records overwrite each other, including when `--overwrite` is supplied. `--overwrite` permits replacement of existing planned output files only; it does not clean old unrelated files. A fresh output folder is preferred. Omit `--only-ok` to export all statuses, including empty output fields from failed calls.
 
-## 9. Included data and offline demo
+## 9. Offline demonstration
 
-The archive includes only the files actually supplied in this conversation:
+Run `python project.py demo` to analyze four synthetic decisions on two fictional prompts and exercise the text exporter. The fixtures are labeled synthetic and contain no participant records. Use `python project.py run --input examples/demo_s2_explanations.csv --m 2 --n 2 --dry-run` for a selection preview. Both examples work with the Python standard library.
 
-- `examples/explanations.csv`: the single supplied eight-row input example, retaining its full histories.
-- `examples/raw_runs_uploaded.csv`: your supplied `raw_runs(2).csv`, unchanged; 1,000 recorded runs across 50 selected prompts.
-- `examples/precomputed_analysis/`: recalculated reports from those uploaded results.
-
-**The full 22-file study input collection is not included**, because it was not uploaded here. Copy it from your existing PC into `inputs/expl`. Do not rename the single input example to invent a participant/session identity: its original filename does not encode one.
-
-The examples contain your study text and participant/session identifiers. Treat this archive as private study material, not a public sample repository.
-
-To verify installation without an API key:
-
-```powershell
-.\Run.cmd demo
-```
-
-It analyzes the included 1,000 results and exports 3,000 TXT files to a new timestamped `demo_output` folder. These are your existing results, not new model outputs. To test prompt selection on the single example:
-
-```powershell
-.\Run.cmd run --input .\examples\explanations.csv --n 2 --m 2 --dry-run
-```
+The [study analysis guide](../analysis/README.md) lists the reported decision metrics. The full run-level text export and the original frozen selection are not distributed here. With an authorized export, `project.py analyze --input PATH --planned-n 20` computes the decision metrics directly.
 
 ## 10. Checks and troubleshooting
 
@@ -264,7 +246,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python project.py test
 .venv/bin/python project.py demo
-.venv/bin/python project.py run --input ./inputs/expl --dry-run
+.venv/bin/python project.py run --input examples/demo_s2_explanations.csv --m 2 --n 2 --dry-run
 ```
 
 Offline commands can also be run directly with Python 3.10+ without installing third-party dependencies.

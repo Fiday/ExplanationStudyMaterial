@@ -1,0 +1,5 @@
+prompt_id,source_file,source_row_index,incidentId,run_index,original_type,predicted_type,status,output_input,output_instructions,output_reasoning
+example1,demo_s2_explanations.csv,1,1,1,Audio,Audio,ok,Synthetic example explanation.,Speak calmly.,Synthetic example of a recorded justification.
+example1,demo_s2_explanations.csv,1,1,2,Audio,Audio,ok,Synthetic example explanation.,Speak calmly.,Synthetic example of a recorded justification.
+example2,demo_s2_explanations.csv,2,2,1,Text,Text,ok,Synthetic example explanation.,DONT SPEAK,Synthetic example of a recorded justification.
+example2,demo_s2_explanations.csv,2,2,2,Text,Audio,ok,Synthetic example explanation.,Speak calmly.,Synthetic example of a recorded justification.

@@ -104,7 +104,7 @@ def load_settings() -> Settings:
         ),
         trusted_hosts=env_csv(
             "TRUSTED_HOSTS",
-            "study.tallgin.com,localhost,127.0.0.1",
+            "localhost,127.0.0.1",
         ),
         admin_username=os.getenv("ADMIN_USERNAME", "studyadmin"),
         admin_password=admin_password,

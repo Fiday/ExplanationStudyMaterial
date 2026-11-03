@@ -6,7 +6,7 @@ Install and start
 1. Extract the entire ZIP into a new private folder on a local NTFS drive,
    such as C:\Services\LLMStudy. Keep it outside the web root. Leave the
    previous installation in its own folder. The bundled Python runtime and
-   study CSVs run offline. The target is x64 Windows Server 2019 or newer.
+   generated synthetic inputs run offline. The target is x64 Windows Server 2019 or newer.
 
 2. Open Windows PowerShell as Administrator and run these two commands.
 
@@ -23,7 +23,7 @@ Install and start
    Readiness       http://127.0.0.1:8000/healthz
 
    On a fresh installation, readiness reports status "ok", version "1.4.0"
-   and 176 eligible pairs. The administrator dashboard starts at zero
+   and 64 synthetic pairs. The administrator dashboard starts at zero
    participants. The username is studyadmin. Read ADMIN_PASSWORD in the
    private file state\study.env on the server.
 
@@ -49,31 +49,9 @@ init there, set a different port and use its foreground launcher. Each copy
 gets a separate database, cookie name, signing key and administrator password.
 Only the production copy needs the startup task.
 
-Publish study.tallgin.com with your Windows Cloudflare Tunnel
-
-Point the public hostname study.tallgin.com at the local HTTP service
-http://127.0.0.1:8000. Participants visit https://study.tallgin.com/.
-The installer configures the local application. The hostname, DNS and tunnel
-route are managed separately.
-
-For a locally managed tunnel, insert this rule under the existing ingress
-list, above the final catch-all rule, or change the existing rule for this
-hostname. The same origin can be entered in a dashboard-managed tunnel.
-
-  - hostname: study.tallgin.com
-    service: http://127.0.0.1:8000
-
-Keep the public hostname in the Host header. If a proxy overrides Host, use
-study.tallgin.com as the override. For a locally managed tunnel, validate
-the config and restart the cloudflared service that uses it. To use a
-different domain, add its hostname to TRUSTED_HOSTS in state\study.env and
-restart the study. The study is served at the root of the hostname.
-When reusing an HTTPS reverse proxy, forward Host and X-Forwarded-Proto.
-Verify the public /healthz and the questionnaire before inviting anyone.
-
 Study settings and recordings
 
-The supplied data yields 88 matched pairs for session 1 to 2 and 88 for
+The supplied data yields 32 synthetic pairs for session 1 to 2 and 32 for
 session 2 to 3. Fresh enrollment uses 20 substantive comparisons plus two
 instructed-response attention checks, followed by 20 plausibility reviews.
 The participant chooses detail and empathy for each Part 1 item. Matching
@@ -102,23 +80,7 @@ checks how many references resolve, from the application directory.
 
 Earlier responses, backups and recovery
 
-A fresh installation creates state\ratings.sqlite3. It has its own
-credentials and starts clean. The original uploaded archive contains
-runtime\study-v1.2.sqlite3, the old research exports and analysis results.
-
-To CONTINUE an earlier cohort, restore a copy into a fresh extraction BEFORE
-starting its server or running Install-Study.ps1. The command validates the
-study dataset, copies the database and refuses to overwrite an existing one.
-
-   .\Start-Study.cmd restore "C:\llm-study\runtime\study-v1.2.sqlite3"
-
-Then install or start this copy. Resume codes and saved ratings carry over.
-The supplied old database contains 41 participant records and 821 assignments.
-Its saved settings assign one comparison and zero checks to new participants.
-Review those settings in /admin before reopening enrollment. Restoring only
-the database gives the copy new credentials. Existing browsers can enter
-their resume code. When moving this rebuilt installation, carrying over its
-matching state\study.env also preserves browser sessions and admin credentials.
+A fresh installation creates its own database and credentials. Review demonstrations can use the foreground launcher.
 
 To back up the database while the study is running, use the following command.
 

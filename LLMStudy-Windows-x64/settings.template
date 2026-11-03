@@ -5,15 +5,16 @@ ADMIN_USERNAME=studyadmin
 ADMIN_PASSWORD={ADMIN_PASSWORD}
 
 STUDY_PORT=8000
-TRUSTED_HOSTS=study.tallgin.com,localhost,127.0.0.1
-STUDY_ID=llm_feedback_pairwise_web_v1_2_clean
+TRUSTED_HOSTS=localhost,127.0.0.1
+STUDY_ID=synthetic_review_demo
+STUDY_TITLE=Compare two driving explanations (synthetic review demo)
 CONSENT_VERSION=1.0
 COOKIE_NAME=llm_study_rater_{COOKIE_SUFFIX}
 
 # Relative paths start at the extracted application folder.
 DATABASE_PATH=state/ratings.sqlite3
-EXPLANATIONS_CSV=data/CombinedExplanations.csv
-FEEDBACK_CSV=data/feedback_transition_rows.csv
+EXPLANATIONS_CSV=state/synthetic-inputs/CombinedExplanations.csv
+FEEDBACK_CSV=state/synthetic-inputs/feedback_transition_rows.csv
 AUDIO_DIRECTORY=audio
 
 # Initial values for a new database. Then use /admin.
