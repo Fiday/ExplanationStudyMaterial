@@ -1,0 +1,19 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+results/
+output/
+demo_output/
+analysis_results/
+inputs/expl/*.csv
+requirements.installed.txt
+# Supplied study data are private. Do not commit these files.
+examples/*.csv
+examples/precomputed_analysis/
+
+# Handwritten demonstration fixtures contain no study records.
+!examples/synthetic_runs.csv
+!examples/demo_s2_explanations.csv

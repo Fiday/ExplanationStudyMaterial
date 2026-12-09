@@ -1,0 +1,27 @@
+Generate an explanation for this incident.
+
+Scenario setting:
+- Traffic density: Low
+- Event criticality: Low
+- Road type: Urban
+
+Incident:
+- Type: LaneChange
+- Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+No previous sessions.
+Return format:
+
+{
+  "input": "The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear.",
+  "instructions": "Instructions in how to speak the explanation (e.g. tone, style, etc.)",
+  "type": "Audio|Text" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting.", 
+}

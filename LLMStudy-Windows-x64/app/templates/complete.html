@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card completion-card">
+  <p class="eyebrow">Questionnaire complete</p>
+  <h1>Thank you for your ratings.</h1>
+  <p class="lead">You completed {{ comparison_count }} substantive comparisons and plausibility reviews{% if attention_check_count %}, plus {{ attention_check_count }} instructed-response quality checks{% endif %}. Every response was saved as it was submitted.</p>
+  <div class="completion-code">
+    <span>Your anonymous completion/resume code</span>
+    <strong>{{ resume_code }}</strong>
+  </div>
+  <p>You can keep this code as proof of completion. It does not contain your name or session ordering.</p>
+  <a class="button secondary" href="/">Return to the start page</a>
+</section>
+{% endblock %}

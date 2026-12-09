@@ -1,0 +1,24 @@
+{
+  "n_prompts": 50,
+  "n_runs": 1000,
+  "pairs_per_prompt": 190,
+  "within_prompt_pair_count": 9500,
+  "decision": {
+    "mean_prompt_pairwise_agreement": 0.9207368421052632,
+    "prompts_with_perfect_agreement": 37
+  },
+  "content_similarity": {
+    "tfidf_cosine": {
+      "within_prompt_mean": 0.4612243235123976,
+      "within_prompt_median": 0.43499982115058233,
+      "unmatched_prompt_baseline_mean": 0.07838291005140666
+    },
+    "lsa_cosine": {
+      "within_prompt_mean": 0.6188373979420669,
+      "within_prompt_median": 0.6161616042943348,
+      "within_prompt_5th_percentile": 0.29784121672106456,
+      "unmatched_prompt_baseline_mean": 0.10542850990544954
+    },
+    "interpretation_limit": "TF-IDF and LSA quantify reproducible lexical and corpus-level content overlap; they do not establish human-rated semantic equivalence or factual correctness."
+  }
+}

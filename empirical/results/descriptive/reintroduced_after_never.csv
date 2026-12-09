@@ -1,0 +1,5 @@
+participant,session,profile,previous_session,previous_frequency,current_frequency,detail,empathy
+P_1,3,3,2,Never,Keep,Less,Keep
+P_2,3,2,1,Never,Less,Less,Keep
+P_3,2,2,1,Never,Keep,Less,Less
+P_8,3,3,2,Never,Keep,Less,Keep

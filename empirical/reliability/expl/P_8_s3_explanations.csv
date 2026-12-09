@@ -1,0 +1,1417 @@
+incidentId,userPrompt,input,instruction,type,reasoning
+1,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: Low
+- Event criticality: Low
+- Road type: Urban
+
+Incident:
+- Type: LaneChange
+- Description: A truck was partially driving in our lane, so I switched lanes. 
+- Technical details: There was low traffic; the lane was switched to increase safety margins.
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","A truck was partially driving in our lane, so I switched lanes to increase the distance between us and the truck. Traffic was light and the maneuver was done to improve safety margins.",DONT SPEAK,False,"I used only the provided incident and technical details (truck partially in our lane; lane change to increase safety margins in low traffic, urban). From the user's prior sessions, they asked for fewer spoken explanations in similar low‑criticality, low‑traffic urban lane‑change cases (frequency feedback: ""less in a scenario like this"") while preferring the current level of detail. Because the initial system default is audio but the user signaled reduced frequency for this scenario, I provided the short factual explanation as text and set instructions to ""DONT SPEAK"" to avoid playing audio."
+2,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: Low
+- Event criticality: High
+- Road type: Highway
+
+Incident:
+- Type: LaneChange
+- Description: A vehicle entered our lane by ignoring a yield sign, and we had to switch lanes in order to avoid it. 
+- Technical details: The lane was switched due to low traffic. no baking needed
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","Keeping this brief per your past preference. A vehicle ignored a yield sign and entered our lane, so we moved to the next lane to avoid it. Traffic was light, so no braking was needed.","Speak in a calm, concise, neutral tone; short pauses between sentences.",True,"The user previously asked for fewer notifications in situations matching low-traffic, high-criticality highway events, so I kept the explanation short. Because this incident is high criticality (a vehicle entered our lane) I provided an audio message despite the user's preference for reduced frequency, following the instruction to give audio when a brief explanation is still appropriate. I used only the incident details provided (ignored yield sign, lane change due to low traffic, no braking) and did not add any other causes or reassurance."
+3,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: High
+- Event criticality: Low
+- Road type: Highway
+
+Incident:
+- Type: SlowingDownForOtherCar
+- Description: The exit on the right was backed up onto the highway, so we increased the safety margin and drove past it. 
+- Technical details: There was no immediate danger, but for safety reasons the distance to the other cars was increased
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}",The right-hand exit was backed up onto the highway. We increased the distance to the nearby cars and drove past the backed-up exit; there was no immediate danger.,DONT SPEAK,False,"The incident description matches the provided details exactly, so the explanation repeats only those facts without added causes. Past-session feedback for the same scenario (high traffic, low criticality, highway) most recently indicated the user prefers not to receive spoken explanations, so I returned a text explanation and set instructions to 'DONT SPEAK'. I kept the wording concise (2 sentences), avoided technical jargon, and did not add reassurance or contrast, per the constraints."
+4,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: High
+- Event criticality: High
+- Road type: Urban
+
+Incident:
+- Type: TrafficViolation
+- Description: Oncoming traffic suddenly moved into our lane, so we had to perform an emergency maneuver to avoid a collision. 
+- Technical details: There were cars behind us, so before avoiding the car, a check was made to make sure the maneuver was safe.
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","An oncoming vehicle moved into our lane, so we performed an emergency maneuver to avoid a collision. Because there were cars behind us, the system checked rear traffic first and confirmed the maneuver was safe before executing it.","Calm, concise, neutral tone; speak clearly at a steady pace; no additional commentary.",True,"I selected audio because in previous sessions the user asked to keep audio explanations for high-criticality, high-traffic urban events (Session 1 Incident 5 and Session 2 Incident 7). I kept the spoken explanation brief (two sentences) to match the user's mixed feedback on level of detail while still including the provided technical detail that a rear-traffic check occurred before the maneuver. I used only the incident description and technical details given and avoided jargon, reassurance, or contrast as required."
+5,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: Low
+- Event criticality: High
+- Road type: Urban
+
+Incident:
+- Type: TrafficViolation
+- Description: A parked car pulled out of a parking lot with no indication, forcing us to make an emergency brake. 
+- Technical details: The car did not use its indicator, nor did the driver check if other cars were coming.It would have hit us haddent we stopped.
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","A parked car pulled out of a parking lot without signaling or checking for other traffic, so we braked suddenly to avoid a hit. The other car would have struck us if we had not stopped.","Calm, clear, neutral tone; speak slowly and concisely.",True,"Prior sessions with the same scenario attributes (low traffic, high criticality, urban) showed the user preferred keeping the usual frequency (keep as is), so I provided an audio explanation. I kept the content tightly to the incident details you gave (no invented causes), used simple language per the 'avoid jargon' constraint, and followed the user's past preference for less detailed wording while retaining necessary facts about what happened and our action."
+6,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: High
+- Event criticality: Low
+- Road type: Urban
+
+Incident:
+- Type: RoadBlocked
+- Description: A bus was reversing on the road and held up traffic, so we waited for it move out of the road. 
+- Technical details: We waited patiently for the bus to completely leave our lane before moving on.
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","A bus was reversing and blocked our lane, so we waited for it to move out of the road. We stayed stopped until the bus completely cleared our lane, then continued driving.","Speak clearly and calmly, using a neutral tone and brief pacing.",True,"Past session feedback for similar high-traffic urban incidents showed the user wanted explanations kept at the same frequency (“keep as is in scenario like this”), and the initial instruction is audio-based, so I chose an audio response. I kept the message concise because the user has given ‘less’ or minimal detail preferences for many incidents; I used only the provided incident description and technical detail (bus reversing, waited until lane was clear) and did not add any information that was not given."
+7,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: Low
+- Event criticality: Low
+- Road type: Highway
+
+Incident:
+- Type: LaneChange
+- Description: A car was driving significantly under the speed limit, so we switched to the left lane in order to overtake it.
+- Technical details: We executed an early lane change to overtake the slow vehicle without needing to brake.
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","I moved left early to overtake a vehicle that was driving well below the speed limit on the highway, so we could pass without braking.",DONT SPEAK,False,"The user previously indicated they do not want explanations in low-traffic, low-criticality highway scenarios (Session 1, Incident 4: 'never in a scenario like this'), so I provided a brief written explanation and set instructions to DONT SPEAK. I used only the given incident details (lane change left to overtake a significantly slow vehicle; early lane change to avoid braking) and kept the message short to match the user's preference for less frequent, minimal detail in this scenario."
+8,"Generate an explanation for this incident.
+
+
+Crosscheck what the user has experienced in the past with the incident description and technical details, and use that to tailor the explanation to the user.
+THE INITIAL INSTRUCTION ARE AUDIO-BASED, SO IF THE USER INDICATED IN PAST SESSIONS THAT THEY WANT TO KEEP THE FREQUENCY (keep as is in scenario like this) IN THIS SCENARIO SETTING, THEN THE EXPLANATION SHOULD BE AUDIO.
+If they indicated in past sessions that they want to reduce the frequency (less in a scenario like this) in this scenario setting, then think step by step about whether the user would want an explanation in this specific scenario, and if so, generate an audio explanation, but if not, generate the text explanation but leave the type as ""Text"" and instructions as ""DONT SPEAK"".
+If they indicated that they don't want explanations in this scenario setting, generate the text anyway but leave the type as ""Text"" and instructions as ""DONT SPEAK""
+
+Scenario setting:
+- Traffic density: High
+- Event criticality: High
+- Road type: Highway
+
+Incident:
+- Type: SlowingDownForOtherCar
+- Description: A car in front of us lost control, so we had to make a full stop.
+- Technical details: The car was slipping on the road and ended up sideways on the highway. There is no way around it
+
+Constraints:
+- Max sentences: 3
+- Avoid jargon: yes
+- Include reassurance: no
+- Include contrast: no
+
+If there is no history, stick as close as possible to the Incident description. If there is history, use it to tailor the explanation to the user, but do not contradict the incident description.
+
+Previous Sessions Feedback:
+  Session 1 | Scenario: 0
+    Incident 1
+    Description: I changed lanes because the lane ahead was partially blocked by a parked vehicle.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 2
+    Description: The car in front of ours reduced its speed suddenly, so we had to perform an emergency brake
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: The car on our left side was veering into our lane, so we moved to the side and reduced the speed of our car
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 4
+    Description: The lane was switched to the outer one in order to leave the highway in the upcoming exit.
+      - Event Criticality: Low
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Another car ran a red light and entered our lane. We slowed down and let it pass before continuing driving
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 6
+    Description: An Ambulance was approaching from behind so we drove to side and stopped so it could pass safely.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 7
+    Description: Another car approached really close from behind, I switched lanes to avoid collision.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: I stopped the car because the highway ahead is blocked by a traffic jam. 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: keep
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+  Session 2 | Scenario: 1
+    Incident 1
+    Description: A vehicle took our right of way, so we had to perform an emergency stop.
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 2
+    Description: Two cars on the highway stopped suddenly and we had to switch lanes in order to avoid them
+      - Event Criticality: High
+      - Traffic Density: Low
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: less in a scenario like this
+
+    Incident 3
+    Description: An obstacle in our lane was recognized so we switched to the right lane.
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 5
+    Description: Because of a blinking yellow traffic light, we slowed down and made sure other vehicles yielded to our right of way
+      - Event Criticality: Low
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: never in a scenario like this
+
+    Incident 7
+    Description: A car ran a red light so we had to make a sudden brake and wait before continuing to drive 
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Urban
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+    Incident 8
+    Description: The car in front of us slowed down drastically so we had perform an emergency brake  
+      - Event Criticality: High
+      - Traffic Density: High
+      - Road Type: Highway
+         Feedback:
+             - Level of Detail Feedback: less
+             - Level of Empathy Feedback: keep
+             - Frequency of Use Feedback: keep as is in scenario like this
+
+Return format:
+
+{
+  ""input"": ""The incident explanation, as you would say it to the passenger. Follow the constraints above. Be concise and clear."",
+  ""instructions"": ""Instructions in how to speak the explanation (e.g. tone, style, etc.)"",
+  ""type"": ""Audio|Text"" // if Audio, the explanation will be converted to speech and played to the user. If Text, it will be shown as text in the UI. Use this if the participant mentioned in past sessions that they dont want explanations in this scenario setting."", 
+  ""reasoning"": ""Explain why you used audio here. Audio should ONLY be used if the participant indicated in past sessions that they want explanations in this scenario setting.
+}","We came to a full stop because the car ahead lost control and slid sideways across the highway, blocking the lanes. There was no way around it, so stopping was necessary.","Speak calmly and clearly, neutral tone, concise pacing.",True,"Previous sessions for high‑traffic, high‑criticality highway incidents show the user asked to keep the usual frequency for explanations in this scenario, so I provided an audio explanation. I used only the given incident details (car lost control, slipped sideways, blocking the highway, no way around) and kept the message under three simple sentences, avoided technical jargon, reassurance, and contrast per constraints."

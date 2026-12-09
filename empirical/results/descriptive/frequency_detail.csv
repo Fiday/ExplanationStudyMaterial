@@ -1,0 +1,10 @@
+frequency,detail,count,denominator,percentage
+Keep,Less,66,166,39.75903614457831
+Keep,Keep,86,166,51.80722891566265
+Keep,More,14,166,8.433734939759036
+Less,Less,36,48,75.0
+Less,Keep,12,48,25.0
+Less,More,0,48,0.0
+Never,Less,10,13,76.92307692307692
+Never,Keep,3,13,23.076923076923077
+Never,More,0,13,0.0

@@ -1,0 +1,34 @@
+test_changed_condition_cannot_resume (test_project.ApiAndResumeTests.test_changed_condition_cannot_resume) ... ok
+test_cli_stop_default_allows_config (test_project.ApiAndResumeTests.test_cli_stop_default_allows_config) ... ok
+test_custom_gpt5_temperature_fails_before_api (test_project.ApiAndResumeTests.test_custom_gpt5_temperature_fails_before_api) ... ok
+test_dry_run_then_resume_and_skip_completed (test_project.ApiAndResumeTests.test_dry_run_then_resume_and_skip_completed) ... ok
+test_failure_is_journaled_not_silently_resampled (test_project.ApiAndResumeTests.test_failure_is_journaled_not_silently_resampled) ... ok
+test_incomplete_and_invalid_response_rejected (test_project.ApiAndResumeTests.test_incomplete_and_invalid_response_rejected) ... ok
+test_no_refusal_fallback_to_audio (test_project.ApiAndResumeTests.test_no_refusal_fallback_to_audio) ... ok
+test_parse_raw_text_and_nested_response (test_project.ApiAndResumeTests.test_parse_raw_text_and_nested_response) ... ok
+test_request_uses_history_unchanged_and_no_conversation (test_project.ApiAndResumeTests.test_request_uses_history_unchanged_and_no_conversation) ... ok
+test_dry_run_no_files (test_project.ExportTests.test_dry_run_no_files) ... ok
+test_original_index_collisions_rejected (test_project.ExportTests.test_original_index_collisions_rejected) ... ok
+test_preflight_existing_path_writes_nothing (test_project.ExportTests.test_preflight_existing_path_writes_nothing) ... ok
+test_sequential_preserves_all_rows_and_content (test_project.ExportTests.test_sequential_preserves_all_rows_and_content) ... ok
+test_session_only (test_project.ExportTests.test_session_only) ... ok
+test_unknown_session_rejected (test_project.ExportTests.test_unknown_session_rejected) ... ok
+test_balance_and_filter (test_project.SamplingTests.test_balance_and_filter) ... ok
+test_empty_prompt_rejected (test_project.SamplingTests.test_empty_prompt_rejected) ... ok
+test_multiline_and_case_insensitive_prompt_header (test_project.SamplingTests.test_multiline_and_case_insensitive_prompt_header) ... ok
+test_seed_and_no_replacement (test_project.SamplingTests.test_seed_and_no_replacement) ... ok
+test_duplicate_attempts_rejected (test_project.StatisticsTests.test_duplicate_attempts_rejected) ... ok
+test_entropy_bits (test_project.StatisticsTests.test_entropy_bits) ... ok
+test_failures_and_unattempted (test_project.StatisticsTests.test_failures_and_unattempted) ... ok
+test_micro_and_macro_separate (test_project.StatisticsTests.test_micro_and_macro_separate) ... ok
+test_no_valid_runs_and_missing_original (test_project.StatisticsTests.test_no_valid_runs_and_missing_original) ... ok
+test_normalize_boolean_labels (test_project.StatisticsTests.test_normalize_boolean_labels) ... ok
+test_original_consistency_checked (test_project.StatisticsTests.test_original_consistency_checked) ... ok
+test_pairwise_without_replacement (test_project.StatisticsTests.test_pairwise_without_replacement) ... ok
+test_repeatability_does_not_imply_original_agreement (test_project.StatisticsTests.test_repeatability_does_not_imply_original_agreement) ... ok
+test_ties_not_assigned_to_audio (test_project.StatisticsTests.test_ties_not_assigned_to_audio) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.033s
+
+OK

@@ -1,0 +1,55 @@
+Reanalysis of the simulator feedback and situational trust
+
+The numeric event-level export encodes frequency 1=Keep, 2=Less, 3=Never,
+and detail/empathy 1=Less, 2=Keep, 3=More. The refitting script checks each
+of these mappings against 158 exact matches with stored earlier incident
+feedback. The 227 presented explanations have preference ratings; the
+remaining 37 opportunities are suppressed and have no ratings.
+
+Run the four commands below with Python, NumPy, pandas and SciPy installed.
+Set PATH_TO_EXPORTS to the directory containing the three empirical input
+files UserDataCombined.csv, CombinedExplanations.csv, and
+feedback_transition_rows.csv. RESULTS is an output directory of your choice.
+
+python refit.py --inputs PATH_TO_EXPORTS --output RESULTS --run primary
+python refit.py --inputs PATH_TO_EXPORTS --output RESULTS --run crossed
+python refit.py --inputs PATH_TO_EXPORTS --output RESULTS --run omissions
+python refit.py --inputs PATH_TO_EXPORTS --output RESULTS --run trust
+
+ordinal_models.py preserves the original reviewer analysis implementation.
+The empirical inputs come from the archived simulator and questionnaire exports.
+
+Primary models use a cumulative logit with a participant random intercept
+and 30-point ordinary Gauss-Hermite quadrature. Twenty- and forty-point
+fits and participant-only session 3 versus 2 contrasts are included. A
+positive coefficient indicates greater odds of being above either cut in
+the documented numeric order. The category labels changed while the
+underlying numeric observations and chosen order of codes remained 1–3.
+Empathy is concentrated at Keep. Additional threshold and random-effect
+scale starting values protect against local maxima of its fixed-quadrature
+likelihood. The fit checks require optimizer success, a positive Hessian
+on active parameters, and correct likelihood ordering of nested primary
+models. The diagnostics tables record log likelihoods and gradients.
+
+Crossed models use joint Laplace integration for independent intercepts
+for participant and incident (the combination of session and incident
+ID). The four-df session test removes the two session indicators and both
+session-by-criticality interactions. The adjusted frequency-detail
+association test is a separate model without interactions; it tests two
+indicators for frequency preference given the session and context terms.
+
+The 24 frequency-model deletion fits each exclude one complete incident.
+The low and high Keep probabilities and the criticality_change_pp column
+are standardized to the same 227 observed design rows for every refit,
+setting criticality to low or high in turn, including interaction terms.
+Probabilities integrate the independent random intercept distributions by
+40-point quadrature using their combined variance. The high-minus-low
+probability difference multiplied by 100 is a percentage-point change.
+For transparency retained_row_change_pp instead standardizes to only the
+remaining rows after an omission. Omission ranges are min/max across
+the 24 fits. They describe sensitivity to incident selection.
+
+Trust uses 33 distinct participant-session scores on a seven-point scale.
+For the balanced three-session design, the random-intercept maximum
+likelihood fit has a closed form. The script tests the two mean contrasts
+jointly with a Wald statistic and writes session means/SDs to trust.json.

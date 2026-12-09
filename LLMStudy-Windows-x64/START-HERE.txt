@@ -1,0 +1,122 @@
+LLM PAIRWISE RATING STUDY
+Windows x64 server edition | 1.4.0
+
+Install and start
+
+1. Extract the entire ZIP into a new private folder on a local NTFS drive,
+   such as C:\Services\LLMStudy. Keep it outside the web root. Leave the
+   previous installation in its own folder. The bundled Python runtime and
+   generated synthetic inputs run offline. The target is x64 Windows Server 2019 or newer.
+
+2. Open Windows PowerShell as Administrator and run these two commands.
+
+   cd C:\Services\LLMStudy
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Study.ps1
+
+   Setup registers the LLMPairwiseStudy startup task under Local Service,
+   starts it and checks readiness. The application binds to 127.0.0.1.
+
+3. Open the following addresses in a browser on the server.
+
+   Questionnaire   http://127.0.0.1:8000/
+   Administration  http://127.0.0.1:8000/admin
+   Readiness       http://127.0.0.1:8000/healthz
+
+   On a fresh installation, readiness reports status "ok", version "1.4.0"
+   and 64 synthetic pairs. The administrator dashboard starts at zero
+   participants. The username is studyadmin. Read ADMIN_PASSWORD in the
+   private file state\study.env on the server.
+
+Foreground launch and port changes
+
+   .\Start-Study.cmd
+
+This runs the study in the current console. Ctrl+C stops the foreground
+process. Run one server process per installation. To use the boot task after
+a foreground run, close the foreground process and run step 2.
+
+To change the port before the first launch, generate the settings file first.
+
+   .\Start-Study.cmd init
+   notepad .\state\study.env
+
+Set STUDY_PORT to the desired port and run the installer. To change the port
+later, stop the task, edit the file, start the task and update the tunnel's
+origin port. If port 8000 is occupied, each installation can use its own port.
+
+For manual pilot testing, extract another copy to a different folder, run
+init there, set a different port and use its foreground launcher. Each copy
+gets a separate database, cookie name, signing key and administrator password.
+Only the production copy needs the startup task.
+
+Study settings and recordings
+
+The supplied data yields 32 synthetic pairs for session 1 to 2 and 32 for
+session 2 to 3. Fresh enrollment uses 20 substantive comparisons plus two
+instructed-response attention checks, followed by 20 plausibility reviews.
+The participant chooses detail and empathy for each Part 1 item. Matching
+history, the later output and the recorded LLM reasoning appear in Part 2.
+The system serves the explanations and reasoning already present in the CSVs.
+
+Change the number of comparisons, the checks, the transitions or recruitment
+in /admin. Initial defaults in study.env apply when a database is created.
+Existing participants retain their assigned items. A participant can resume
+with the same browser or enter their 12-character code on the start page.
+On a shared browser, "Start or resume a different participant" disconnects
+the current browser session and preserves the participant's saved work.
+
+The dashboard's "Download ratings CSV" includes saved partial responses.
+Filter include_in_substantive_analysis = 1 for substantive outcomes.
+Attention checks have separate correctness fields and no plausibility score.
+The analysis folder contains the original analysis script, notes and its
+optional dependencies for a separate research Python environment.
+
+No MP3 files were supplied. Part 2 offers the transcript for audio items.
+To enable playback, set AUDIO_DIRECTORY to the existing recording tree and
+restart. Keep the relative structure or original filenames. This command
+checks how many references resolve, from the application directory.
+
+   .\python\python.exe -B .\scripts\audit_audio.py "D:\StudyAudio"
+
+Earlier responses, backups and recovery
+
+A fresh installation creates its own database and credentials. Review demonstrations can use the foreground launcher.
+
+To back up the database while the study is running, use the following command.
+
+   .\Start-Study.cmd backup
+
+The command uses SQLite's online backup API and writes a verified standalone
+database into state\backups. Keep a private copy of state\study.env and any
+audio alongside a backup. For recovery, restore a backup into a fresh
+extraction. A CSV export is for analysis. Recovery requires the database.
+
+Operation
+
+   Get-ScheduledTaskInfo -TaskName LLMPairwiseStudy
+   Stop-ScheduledTask -TaskName LLMPairwiseStudy
+   Start-ScheduledTask -TaskName LLMPairwiseStudy
+   Get-Content .\state\server.log -Tail 30
+
+To retire this installation, stop the task and run the following command.
+The state folder remains available for backup and migration.
+
+   Unregister-ScheduledTask -TaskName LLMPairwiseStudy -Confirm
+
+If local readiness succeeds but the public site returns 502, check the
+origin address, port and running tunnel. An "Invalid host header" or
+"Cross-origin request rejected" response means the forwarded hostname
+and approved hostname need checking. An "address already in use" error
+means another process owns the selected port.
+
+Runtime provenance
+
+The python directory contains the official CPython 3.13.17 embeddable x64
+distribution with the study directories added to python313._pth. The original
+distribution SHA-256 is
+9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38
+https://www.python.org/downloads/release/python-31317/
+
+requirements.txt lists the packaged Python dependency versions. Their license
+files and distribution metadata are under python\packages. The Python license
+is under python\LICENSE.txt.

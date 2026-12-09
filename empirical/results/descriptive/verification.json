@@ -1,0 +1,18 @@
+{
+  "opportunities": 264,
+  "shown": 227,
+  "exact_history_matches": 158,
+  "trust": {
+    "observations": 33,
+    "participants": 11,
+    "joint_wald_chi2": 0.05557714729887131,
+    "df": 2,
+    "p": 0.9725939770599183
+  },
+  "independent_validation": {
+    "raters": 14,
+    "comparisons": 280,
+    "exact_matches": 252,
+    "mean_plausibility": 6.185714285714286
+  }
+}

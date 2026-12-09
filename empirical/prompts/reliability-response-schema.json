@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Audio",
+        "Text"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "input",
+    "instructions",
+    "type",
+    "reasoning"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+{
+  "input": [
+    "inputs/expl"
+  ],
+  "file_pattern": "*explanations.csv",
+  "no_recursive": false,
+  "model": "gpt-5-mini",
+  "n": 20,
+  "m": 10,
+  "selection": "random",
+  "sampling_mode": "file",
+  "balance_original_type": false,
+  "only_original_type": "",
+  "seed": 42,
+  "temperature": null,
+  "reasoning_effort": "minimal",
+  "max_output_tokens": 3000,
+  "sleep": 0.0,
+  "timeout": 180.0,
+  "sdk_max_retries": 0,
+  "system_prompt_file": "prompts/system_prompt_legacy_v3.txt",
+  "output_format": "json-schema",
+  "stop_on_error": true
+}

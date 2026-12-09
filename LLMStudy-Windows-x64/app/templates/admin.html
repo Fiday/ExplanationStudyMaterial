@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Study administration{% endblock %}
+{% block content %}
+<header class="study-header">
+  <div>
+    <p class="eyebrow">Administrator</p>
+    <h1>{{ study_title }}</h1>
+  </div>
+  <a class="button secondary" href="/admin/export.csv">Download ratings CSV</a>
+</header>
+
+<section class="stat-grid">
+  <article class="stat-card"><span>Available pairs</span><strong>{{ dashboard.stats.pairs }}</strong></article>
+  <article class="stat-card"><span>Participants</span><strong>{{ dashboard.stats.participants }}</strong></article>
+  <article class="stat-card"><span>Completed participants</span><strong>{{ dashboard.stats.completed_participants }}</strong></article>
+  <article class="stat-card"><span>Blinded comparisons saved</span><strong>{{ dashboard.stats.comparison_ratings }}</strong></article>
+  <article class="stat-card"><span>Completed plausibility reviews</span><strong>{{ dashboard.stats.submitted_ratings }}</strong></article>
+  <article class="stat-card"><span>Awaiting plausibility</span><strong>{{ dashboard.stats.pending_reasoning_ratings }}</strong></article>
+  <article class="stat-card"><span>Attention checks completed</span><strong>{{ dashboard.stats.attention_checks_completed }}</strong></article>
+  <article class="stat-card"><span>Attention checks passed</span><strong>{{ dashboard.stats.attention_checks_passed }}</strong></article>
+  <article class="stat-card"><span>Attention-check pass rate</span><strong>{% if dashboard.stats.attention_check_pass_rate is not none %}{{ dashboard.stats.attention_check_pass_rate }}%{% else %}—{% endif %}</strong></article>
+</section>
+
+<section class="card admin-settings">
+  <h2>Settings for new participants</h2>
+  <p>Changing these settings does not alter assignments already created.</p>
+  <label>
+    Comparisons per participant
+    <input id="comparison-count" type="number" min="0" value="{{ dashboard.settings.comparisons_per_participant }}">
+  </label>
+  <p class="field-help">Use 0 to assign every available pair from the selected transitions.</p>
+
+  <label>
+    Attention checks per participant
+    <input id="attention-check-count" type="number" min="0" max="20" value="{{ dashboard.settings.attention_checks_per_participant }}">
+  </label>
+  <p class="field-help">These are additional Part-1 items, inserted at random and excluded from substantive detail/empathy analysis. Maximum: 20.</p>
+
+  <fieldset>
+    <legend>Included transitions</legend>
+    <label><input id="transition-12" type="checkbox" {% if '1-2' in dashboard.settings.active_transitions %}checked{% endif %}> Session 1 → 2</label>
+    <label><input id="transition-23" type="checkbox" {% if '2-3' in dashboard.settings.active_transitions %}checked{% endif %}> Session 2 → 3</label>
+  </fieldset>
+
+  <label class="switch-row">
+    <input id="study-open" type="checkbox" {% if dashboard.settings.study_open %}checked{% endif %}>
+    Accept new participants
+  </label>
+
+  <div class="button-row">
+    <button id="save-settings" class="button primary" type="button">Save settings</button>
+  </div>
+  <p id="admin-message" class="status-message" role="status"></p>
+</section>
+
+<section class="card">
+  <h2>Coverage by transition</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Transition</th><th>Pairs</th><th>Assignments</th><th>Comparisons saved</th><th>Full trials</th></tr></thead>
+      <tbody>
+      {% for row in dashboard.transitions %}
+        <tr><td>{{ row.transition }}</td><td>{{ row.pair_count }}</td><td>{{ row.assignments }}</td><td>{{ row.comparisons or 0 }}</td><td>{{ row.ratings or 0 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="field-help">Dataset SHA-256: <code>{{ dashboard.dataset_sha256 }}</code></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/admin.js?v={{ asset_version }}" defer></script>{% endblock %}
